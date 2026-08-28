@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gève Bundle Launch — Production Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0b0b0a;
+    --paper:#faf8f4;
+    --paper-dim:#f1efe9;
+    --line:#dad5c8;
+    --grey:#5c584e;
+    --grey-soft:#8a8577;
+    --gold:#a97f3f;
+    --gold-soft:#e4d4b3;
+    --still-tag:#2f4d43;
+    --still-tag-bg:#e4ede8;
+    --video-tag:#5a3a2e;
+    --video-tag-bg:#f0e2d8;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
+
+  h1,h2,h3,h4{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+
+  .mono{
+    font-family:'JetBrains Mono',monospace;
+    letter-spacing:0.02em;
+  }
+
+  /* ---------- Top identity bar, echoes manual's black section bars ---------- */
+  .topbar{
+    background:var(--ink);
+    color:var(--paper);
+    padding:14px 6vw;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+  }
+  .topbar .brand{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:18px;
+    letter-spacing:0.02em;
+    text-transform:none;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:80px 6vw 60px;
+    border-bottom:1px solid var(--line);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    right:-6vw; top:-40px;
+    width:38vw; max-width:520px; aspect-ratio:1/1.4;
+    background:
+      radial-gradient(ellipse at 30% 20%, rgba(169,127,63,0.16), transparent 60%),
+      linear-gradient(180deg, transparent, transparent);
+    border-left:1px solid var(--line);
+    opacity:0.9;
+  }
+  .eyebrow{
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:0.16em;
+    color:var(--gold);
+    font-weight:600;
+    margin-bottom:18px;
+  }
+  .hero h1{
+    font-size:clamp(32px,5vw,54px);
+    max-width:14ch;
+    line-height:1.05;
+  }
+  .hero p.lede{
+    max-width:56ch;
+    margin-top:22px;
+    font-size:16px;
+    color:var(--grey);
+  }
+  .hero-meta{
+    display:flex;
+    gap:40px;
+    margin-top:44px;
+    flex-wrap:wrap;
+  }
+  .hero-meta div{border-left:2px solid var(--gold); padding-left:14px;}
+  .hero-meta .num{font-family:'Fraunces',serif; font-size:30px; font-weight:500;}
+  .hero-meta .label{font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:var(--grey-soft); margin-top:2px;}
+
+  /* ---------- Section header, mirrors the manual's black bar convention ---------- */
+  .section-bar{
+    background:var(--ink);
+    color:var(--paper);
+    padding:16px 6vw;
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    position:sticky;
+    top:0;
+    z-index:5;
+  }
+  .section-bar .tag{
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+    color:var(--gold-soft);
+  }
+  .section-bar h2{
+    font-size:19px;
+    color:var(--paper);
+    font-weight:500;
+  }
+
+  section.content{
+    padding:52px 6vw 64px;
+    border-bottom:1px solid var(--line);
+  }
+  section.content:last-of-type{border-bottom:none;}
+  .intro-note{
+    max-width:70ch;
+    color:var(--grey);
+    font-size:15px;
+    margin-bottom:40px;
+  }
+  .intro-note strong{color:var(--ink);}
+
+  /* ---------- Format tags ---------- */
+  .tag{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-size:11px;
+    font-weight:600;
+    padding:4px 10px;
+    border-radius:100px;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+  }
+  .tag.still{background:var(--still-tag-bg); color:var(--still-tag);}
+  .tag.video{background:var(--video-tag-bg); color:var(--video-tag);}
+  .tag::before{content:"●"; font-size:8px;}
+
+  /* ---------- Bundle cards ---------- */
+  .bundle-grid{display:flex; flex-direction:column; gap:2px;}
+  .bundle-card{
+    background:#fff;
+    border:1px solid var(--line);
+    display:grid;
+    grid-template-columns:1.1fr 1.4fr;
+    gap:0;
+  }
+  @media (max-width:860px){
+    .bundle-card{grid-template-columns:1fr;}
+  }
+  .bundle-left{
+    padding:32px;
+    border-right:1px solid var(--line);
+    background:var(--paper-dim);
+  }
+  @media (max-width:860px){
+    .bundle-left{border-right:none; border-bottom:1px solid var(--line);}
+  }
+  .bundle-num{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    color:var(--gold);
+    letter-spacing:0.08em;
+  }
+  .bundle-left h3{
+    font-size:24px;
+    margin-top:6px;
+  }
+  .bundle-purpose{
+    font-size:14px;
+    color:var(--grey);
+    margin-top:12px;
+    line-height:1.55;
+  }
+  .bundle-price{
+    margin-top:20px;
+    font-family:'Fraunces',serif;
+    font-size:20px;
+  }
+  .bundle-price .price-note{
+    font-family:'Inter',sans-serif;
+    font-size:11px;
+    color:var(--gold);
+    display:block;
+    margin-top:2px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+  }
+  .bundle-contents{
+    margin-top:18px;
+    padding-top:18px;
+    border-top:1px solid var(--line);
+    list-style:none;
+    padding-left:0;
+  }
+  .bundle-contents li{
+    font-size:13px;
+    color:var(--grey);
+    padding:5px 0;
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+  }
+  .bundle-contents li span:last-child{color:var(--grey-soft); white-space:nowrap; font-family:'JetBrains Mono',monospace; font-size:12px;}
+
+  .bundle-right{padding:32px;}
+  .shoot-block{margin-bottom:22px;}
+  .shoot-block:last-child{margin-bottom:0;}
+  .shoot-block-title{
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    color:var(--grey-soft);
+    font-weight:600;
+    margin-bottom:10px;
+  }
+  .shoot-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:14px;
+    padding:9px 0;
+    border-bottom:1px dashed var(--line);
+    font-size:13.5px;
+  }
+  .shoot-item:last-child{border-bottom:none;}
+  .shoot-item .what{flex:1;}
+  .shoot-item .what .format{display:block; color:var(--grey-soft); font-size:12px; margin-top:2px;}
+  .shoot-item .count{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--ink);
+    background:var(--paper-dim);
+    padding:2px 8px;
+    border-radius:4px;
+    white-space:nowrap;
+  }
+
+  .model-flag{
+    margin-top:18px;
+    padding:12px 14px;
+    background:var(--video-tag-bg);
+    border-left:3px solid var(--video-tag);
+    font-size:12.5px;
+    color:var(--video-tag);
+  }
+
+  /* ---------- Shared assets table ---------- */
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13.5px;
+    background:#fff;
+    border:1px solid var(--line);
+  }
+  th,td{
+    padding:12px 16px;
+    text-align:left;
+    border-bottom:1px solid var(--line);
+  }
+  th{
+    background:var(--paper-dim);
+    text-transform:uppercase;
+    font-size:11px;
+    letter-spacing:0.08em;
+    color:var(--grey-soft);
+    font-weight:600;
+  }
+  tr:last-child td{border-bottom:none;}
+  td.reuse{color:var(--grey-soft); font-size:12.5px;}
+
+  /* ---------- Totals strip ---------- */
+  .totals-strip{
+    display:flex;
+    flex-wrap:wrap;
+    gap:1px;
+    background:var(--line);
+    margin-top:36px;
+    border:1px solid var(--line);
+  }
+  .totals-strip .cell{
+    flex:1;
+    min-width:150px;
+    background:var(--ink);
+    color:var(--paper);
+    padding:22px 20px;
+  }
+  .totals-strip .cell .num{font-family:'Fraunces',serif; font-size:30px; color:var(--gold-soft);}
+  .totals-strip .cell .label{font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:#cfcac0; margin-top:4px;}
+
+  /* ---------- Timeline ---------- */
+  .timeline{position:relative; margin-top:10px;}
+  .timeline::before{
+    content:"";
+    position:absolute;
+    left:120px;
+    top:0; bottom:0;
+    width:1px;
+    background:var(--line);
+  }
+  @media (max-width:640px){
+    .timeline::before{left:70px;}
+  }
+  .tl-row{
+    display:grid;
+    grid-template-columns:120px 1fr;
+    gap:0;
+    position:relative;
+    padding-bottom:26px;
+  }
+  @media (max-width:640px){
+    .tl-row{grid-template-columns:70px 1fr;}
+  }
+  .tl-time{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--grey-soft);
+    padding-top:2px;
+  }
+  .tl-dot{
+    position:absolute;
+    left:116px;
+    top:5px;
+    width:9px; height:9px;
+    border-radius:50%;
+    background:var(--gold);
+    border:2px solid var(--paper);
+  }
+  @media (max-width:640px){.tl-dot{left:66px;}}
+  .tl-content{padding-left:28px;}
+  .tl-content h4{font-size:15.5px; font-weight:600; font-family:'Inter',sans-serif;}
+  .tl-content p{font-size:13.5px; color:var(--grey); margin:6px 0 0; max-width:60ch;}
+  .tl-content .tl-tags{margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;}
+
+  /* ---------- Notes / footer ---------- */
+  .notes-list{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:14px;}
+  .notes-list li{
+    display:flex;
+    gap:14px;
+    font-size:14px;
+    color:var(--grey);
+    padding-bottom:14px;
+    border-bottom:1px solid var(--line);
+  }
+  .notes-list li:last-child{border-bottom:none; padding-bottom:0;}
+  .notes-list li .marker{
+    font-family:'JetBrains Mono',monospace;
+    color:var(--gold);
+    font-size:12px;
+    padding-top:2px;
+  }
+
+  footer{
+    padding:34px 6vw 50px;
+    font-size:12px;
+    color:var(--grey-soft);
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <span class="brand">gève</span>
+    <span>Production Brief · For Richard</span>
+  </div>
+
+  <section class="hero">
+    <div class="eyebrow">Bundle Launch — Photography &amp; Video Scope</div>
+    <h1>One shoot day, seven rituals, a full asset library.</h1>
+    <p class="lede">This is the complete shoot brief for the Gève bundle launch — every still and video asset we need, broken down by bundle, so you can quote against the full project rather than piecing it together after the fact.</p>
+    <div class="hero-meta">
+      <div><div class="num">7</div><div class="label">Bundles</div></div>
+      <div><div class="num">44</div><div class="label">Unique still setups</div></div>
+      <div><div class="num">8</div><div class="label">Video deliverables</div></div>
+      <div><div class="num">1</div><div class="label">Planned shoot day</div></div>
+    </div>
+  </section>
+
+  <div class="section-bar">
+    <span class="tag">Section 01</span>
+    <h2>The Bundles</h2>
+    <span></span>
+  </div>
+  <section class="content">
+    <p class="intro-note">Each bundle below is shot as a complete unit — packaging, contents, and styled group shots — with individual products shot once and reused across bundles that share them (see Section 02). <strong>Video note:</strong> every bundle gets one reel; the flagship Renewal Collection additionally anchors the brand hero video.</p>
+
+    <div class="bundle-grid">
+
+      <!-- Bundle 1 -->
+      <div class="bundle-card">
+        <div class="bundle-left">
+          <div class="bundle-num">01 / 07</div>
+          <h3>The Pre-treatment Ritual</h3>
+          <p class="bundle-purpose">Entry-level routine, low-barrier first purchase, prep step for any serum-based routine.</p>
+          <div class="bundle-price">R2,100</div>
+          <ul class="bundle-contents">
+            <li><span>Oil-to-Milk Cleanser</span><span>R800</span></li>
+            <li><span>Daily Exfoliating Enzymatic Cleanser</span><span>R600</span></li>
+            <li><span>Hydro Fusion Hydrating Essence</span><span>R700</span></li>
+          </ul>
+        </div>
+        <div class="bundle-right">
+          <div class="shoot-block">
+            <div class="shoot-block-title">Stills</div>
+            <div class="shoot-item"><div class="what">Packaging hero (closed)<span class="format">Clean background</span></div><div class="count">1</div></div>
+            <div class="shoot-item"><div class="what">Packaging + contents<span class="format">Box open / beside contents</span></div><div class="count">1</div></div>
+            <div class="shoot-item"><div class="what">Grouped unboxed<span class="format">Brand staging, dark backdrop</span></div><div class="count">1</div></div>
+            <div class="shoot-item"><div class="what">Routine sequence (3 steps)<span class="format">Assembled from shared product shots — Sec. 02</span></div><div class="count">—</div></div>
+          </div>
+          <div class="shoot-block">
+            <div class="shoot-block-title">Video</div>
+            <div class="shoot-item"><div class="what">Bundle reel<span class="format">Vertical 9:16</span></div><div class="count">15–20s</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bundle 2 -->
+      <div class="bundle-card">
+        <div class="bundle-left">
+          <div class="bundle-num">02 / 07</div>
+          <h3>The Renewal Collection</h3>
+          <p class="bundle-purpose">Flagship anti-ageing routine, built around Time Rewind Telomerase Serum. Brand hero video anchor.</p>
+          <div class="bundle-price">R4,400</div>
+          <ul class="bundle-contents">
+            <li><span>Hydro Fusion Hydrating Essence</span><span>R700</span></li>
+            <li><span>Time Rewind Telomerase Serum 30ml</span><span>R1,400</span></li>
+            <li><span>Time Rewind Diamond Eye Cream</span><span>R750</span></li>
+            <li><span>Rich / Hydrate Restore Night Cream</span><span>R900</span></li>
+            <li><span>Skin Recovery Overnight Mask</span><span>R650</span></li>
+          </ul>
+        </div>
+        <div class="bundle-right">
+          <div class="shoot-block">
+            <div class="shoot-block-title">Stills</div>
+            <div class="shoot-item"><div class="what">Packaging hero (closed)<span class="format">Clean background</span></div><div class="count">1</div></div>
+            <div class="shoot-item"><div class="what">Packaging + contents<span class="format">Box open / beside contents</span></div><div class="count">1</div></div>
+            <div class="shoot-item"><div class="what">Grouped unboxed<span class="format">Brand staging, dark backdrop</span></div><div class="count">1</div></div>
+            <div class="shoot-item"><div class="what">Routine sequence (5 steps)<span class="format">Assembled from shared product shots — Sec. 02</span></div><div class="count">—</div></div>
+          </div>
+          <div class="shoot-block">
+            <div class="shoot-block-title">Video</div>
+            <div class="shoot-item"><div class="what">Bundle reel<span class="format">Vertical 9:16</span></div><div class="count">15–20s</div></div>
+            <div class="shoot-item"><div class="what">Brand / campaign hero video<span class="format">Horizontal, + vertical cutdown</span></div><div class="count">30–45s</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bundle 3 -->
+      <div class="bundle-card">
+        <div class="bundle-left">
+          <div class="bundle-num">03 / 07</div>
+          <h3>The Hero Kit</h3>
+          <p class="bundle-purpose">Smaller-format kit. No existing usable brand assets — treated as a first-time shoot in full.</p>
+          <div class="bundle-price">R2,025</div>
+          <ul class="bundle-contents">
+            <li><span>Telomerase Serum Mini 13ml</span><span>—</span></li>
+            <li><span>Earthmoss Serum Mini 13ml</span><span>—</span></li>
+            <li><span>Diamond Eye Cream 13ml</span><span>—</span></li>
+          </ul>
+        </div>
+        <div class="bundle-right">
+          <div class="shoot-block">
+            <div class="shoot-block-title">Stills</div>
+            <div class="shoot-item"><div class="what">Packaging hero (closed)<span class="format">Clean background</span></div><div class="count">1</div></div>
+            <div class="shoot-item"><div class="what">Packaging + contents<span class="format">Box open / beside contents</span></div><div class="count">1</div></div>
+            <div class="shoot-item"><div class="what">Grouped unboxed<span class="format">Brand staging, dark backdrop</span></div><div class="count">1</div></div>
+            <div class="shoot-item"><div class="what">Routine sequence (3 steps)<span class="format">Two of three products reuse mini/13ml shots from Sec. 02</span></div><div class="count">—</div></div>
+          </div>
+          <div class="shoot-block">
+            <div class="shoot-block-title">Video</div>
+            <div class="shoot-item"><div class="what">Bundle reel<span class="format">Vertical 9:16</span></div><div class="count">15–20s</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bundle 4 -->
+      <div class="bundle-card">
+        <div class="bundle-left">
+          <div class="bundle-num">04 / 07</div>
+          <h3>The Complete Renewal Ritual</h3>
+          <p class="bundle-purpose">Full AM/PM routine — Pre-treatment + Renewal Collection combined. Final contents pending confirmation.</p>
+          <div class="bundle-price">R5,150<span class="price-note">TBC — pending Daniella's final sign-off</span></div>
+          <ul class="bundle-contents">
+            <li><span>All of The Pre-treatment Ritual</span><span>—</span></li>
+            <li><span>Time Rewind Telomerase Serum</span><span>—</span></li>
+            <li><span>Time Rewind Diamond Eye Cream</span><span>—</span></li>
+            <li><span>Night Cream</span><span>—</span></li>
+          </ul>
+        </div>
+        <div class="bundle-right">
+          <div class="shoot-block">
+            <div class="shoot-block-title">Stills</div>
+            <div class="shoot-item"><div class="what">Packaging hero (closed)<span class="format">Clean background</span></div><div class="count">1</div></div>
+            <div class="shoot-item"><div class="what">Packaging + contents<span class="format">Box open / beside contents</span></div><div class="count">1</div></div>
+            <div class="shoot-item"><div class="what">Grouped unboxed<span class="format">Brand staging, dark backdrop</span></div><div class="count">1</div></div>
+            <div class="shoot-item"><div class="what">Routine sequence (6–7 steps)<span class="format">Entirely reused from Sec. 02 — no new products</span></div><div class="count">—</div></div>
+          </div>
+          <div class="shoot-block">
+            <div class="shoot-block-title">Video</div>
+            <div class="shoot-item"><div class="what">Bundle reel<span class="format">Vertical 9:16</span></div><div class="count">15–20s</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bundle 5 -->
+      <div class="bundle-card">
+        <div class="bundle-left">
+          <div class="bundle-num">05 / 07</div>
+          <h3>The Youth Preservation Ritual</h3>
+          <p class="bundle-purpose">Lighter, preventative routine for a younger customer not yet buying into the intensive Renewal Collection.</p>
+          <div class="bundle-price">R3,100</div>
+          <ul class="bundle-contents">
+            <li><span>Hydro Fusion Hydrating Essence</span><span>R700</span></li>
+            <li><span>Skin Refining Earthmoss Serum</span><span>R950</span></li>
+            <li><span>Radiant Eye Sculpting Gel</span><span>R650</span></li>
+            <li><span>Hydrate Restore Day Cream</span><span>R800</span></li>
+          </ul>
+        </div>
+        <div class="bundle-right">
+          <div class="shoot-block">
+            <div class="shoot-block-title">Stills</div>
+            <div class="shoot-item"><div class="what">Packaging hero (closed)<span class="format">Clean background</span></div><div class="count">1</div></div>
+            <div class="shoot-item"><div class="what">Packaging + contents<span class="format">Box open / beside contents</span></div><div class="count">1</div></div>
+            <div class="shoot-item"><div class="what">Grouped unboxed<span class="format">Brand staging, dark backdrop</span></div><div class="count">1</div></div>
+            <div class="shoot-item"><div class="what">Routine sequence (4 steps)<span class="format">Assembled from shared product shots — Sec. 02</span></div><div class="count">—</div></div>
+          </div>
+          <div class="shoot-block">
+            <div class="shoot-block-title">Video</div>
+            <div class="shoot-item"><div class="what">Bundle reel<span class="format">Vertical 9:16</span></div><div class="count">15–20s</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bundle 6 -->
+      <div class="bundle-card">
+        <div class="bundle-left">
+          <div class="bundle-num">06 / 07</div>
+          <h3>The Radiance Ritual</h3>
+          <p class="bundle-purpose">Problem-specific bundle for dehydration — pairs naturally with in-store skin analyser diagnostics.</p>
+          <div class="bundle-price">R3,200</div>
+          <ul class="bundle-contents">
+            <li><span>Hydro Fusion Hydrating Essence</span><span>R700</span></li>
+            <li><span>Skin Refining Earthmoss Serum</span><span>R950</span></li>
+            <li><span>Radiant Eye Sculpting Gel</span><span>R650</span></li>
+            <li><span>Rich Restore Night Cream</span><span>R900</span></li>
+          </ul>
+        </div>
+        <div class="bundle-right">
+          <div class="shoot-block">
+            <div class="shoot-block-title">Stills</div>
+            <div class="shoot-item"><div class="what">Packaging hero (closed)<span class="format">Clean background</span></div><div class="count">1</div></div>
+            <div class="shoot-item"><div class="what">Packaging + contents<span class="format">Box open / beside contents</span></div><div class="count">1</div></div>
+            <div class="shoot-item"><div class="what">Grouped unboxed<span class="format">Brand staging, dark backdrop</span></div><div class="count">1</div></div>
+            <div class="shoot-item"><div class="what">Routine sequence (4 steps)<span class="format">Entirely reused from Sec. 02 — no new products</span></div><div class="count">—</div></div>
+          </div>
+          <div class="shoot-block">
+            <div class="shoot-block-title">Video</div>
+            <div class="shoot-item"><div class="what">Bundle reel<span class="format">Vertical 9:16</span></div><div class="count">15–20s</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bundle 7 -->
+      <div class="bundle-card">
+        <div class="bundle-left">
+          <div class="bundle-num">07 / 07</div>
+          <h3>The Overnight Renewal Ritual</h3>
+          <p class="bundle-purpose">Targeted night-only routine, retinol upsell for existing customers. Second-purchase bundle, not a first routine.</p>
+          <div class="bundle-price">R2,600</div>
+          <ul class="bundle-contents">
+            <li><span>Tri-Phase Pro-Retinol Night Serum</span><span>R1,050</span></li>
+            <li><span>Rich Restore Night Cream</span><span>R900</span></li>
+            <li><span>Collagen Regenerating Overnight Mask</span><span>R650</span></li>
+          </ul>
+        </div>
+        <div class="bundle-right">
+          <div class="shoot-block">
+            <div class="shoot-block-title">Stills</div>
+            <div class="shoot-item"><div class="what">Packaging hero (closed)<span class="format">Clean background</span></div><div class="count">1</div></div>
+            <div class="shoot-item"><div class="what">Packaging + contents<span class="format">Box open / beside contents</span></div><div class="count">1</div></div>
+            <div class="shoot-item"><div class="what">Grouped unboxed<span class="format">Brand staging, dark backdrop</span></div><div class="count">1</div></div>
+            <div class="shoot-item"><div class="what">Routine sequence (3 steps)<span class="format">2 of 3 products are new to this bundle — Sec. 02</span></div><div class="count">—</div></div>
+          </div>
+          <div class="shoot-block">
+            <div class="shoot-block-title">Video</div>
+            <div class="shoot-item"><div class="what">Bundle reel<span class="format">Vertical 9:16</span></div><div class="count">15–20s</div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="section-bar">
+    <span class="tag">Section 02</span>
+    <h2>Shared Assets &amp; Reuse Logic</h2>
+    <span></span>
+  </div>
+  <section class="content">
+    <p class="intro-note">Rather than shooting a routine "step" per bundle, each <strong>unique product</strong> is shot once in consistent sequence styling, then arranged into different step-orders per bundle in post. This is why the true shoot count is lower than 7 bundles × full routine would suggest.</p>
+
+    <table>
+      <thead>
+        <tr><th>Product</th><th>Appears in</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Oil-to-Milk Cleanser</td><td class="reuse">Pre-treatment, Complete Renewal</td></tr>
+        <tr><td>Daily Exfoliating Enzymatic Cleanser</td><td class="reuse">Pre-treatment, Complete Renewal</td></tr>
+        <tr><td>Hydro Fusion Hydrating Essence</td><td class="reuse">Pre-treatment, Renewal Collection, Complete Renewal, Youth Preservation, Radiance</td></tr>
+        <tr><td>Time Rewind Telomerase Serum 30ml</td><td class="reuse">Renewal Collection, Complete Renewal</td></tr>
+        <tr><td>Time Rewind Telomerase Serum Mini 13ml</td><td class="reuse">Hero Kit</td></tr>
+        <tr><td>Skin Refining Earthmoss Serum 30ml</td><td class="reuse">Youth Preservation, Radiance</td></tr>
+        <tr><td>Skin Refining Earthmoss Serum Mini 13ml</td><td class="reuse">Hero Kit</td></tr>
+        <tr><td>Tri-Phase Pro-Retinol Complex Night Serum</td><td class="reuse">Overnight Renewal</td></tr>
+        <tr><td>Time Rewind Diamond Eye Cream 13ml</td><td class="reuse">Renewal Collection, Complete Renewal, Hero Kit</td></tr>
+        <tr><td>Radiant Eye Sculpting Gel</td><td class="reuse">Youth Preservation, Radiance</td></tr>
+        <tr><td>Hydrate Restore Day Cream</td><td class="reuse">Youth Preservation</td></tr>
+        <tr><td>Hydrate / Rich Restore Night Cream</td><td class="reuse">Renewal Collection, Complete Renewal</td></tr>
+        <tr><td>Rich Restore Night Cream</td><td class="reuse">Radiance, Overnight Renewal</td></tr>
+        <tr><td>Skin Recovery Overnight Mask</td><td class="reuse">Renewal Collection, Complete Renewal</td></tr>
+        <tr><td>Collagen Regenerating Overnight Mask</td><td class="reuse">Overnight Renewal</td></tr>
+      </tbody>
+    </table>
+
+    <div class="totals-strip">
+      <div class="cell"><div class="num">15</div><div class="label">Unique products shot</div></div>
+      <div class="cell"><div class="num">4</div><div class="label">Texture / macro setups</div></div>
+      <div class="cell"><div class="num">4</div><div class="label">Lifestyle / on-skin setups</div></div>
+      <div class="cell"><div class="num">44</div><div class="label">Total unique still setups</div></div>
+    </div>
+
+    <div class="model-flag">
+      <strong>Models — please quote for this.</strong> The 4 lifestyle / on-skin still setups and all bundle-reel + b-roll video capture require a model. We will either brief and cost a model directly for the day, or use a model supplied by the Gève team — please include a line item for model cost in your quote, and we'll confirm which route we're taking before the shoot date.
+    </div>
+  </section>
+
+  <div class="section-bar">
+    <span class="tag">Section 03</span>
+    <h2>Video Deliverables</h2>
+    <span></span>
+  </div>
+  <section class="content">
+    <p class="intro-note">Video is built from the same setups as the stills — b-roll is captured alongside the planned blocks below, not as separate scheduled time.</p>
+
+    <table>
+      <thead>
+        <tr><th>Deliverable</th><th>Quantity</th><th>Length</th><th>Format</th><th>Purpose</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Brand / campaign hero video</td>
+          <td>1</td>
+          <td>30–45 sec</td>
+          <td><span class="tag video">Horizontal + vertical cutdown</span></td>
+          <td class="reuse">Website hero, paid video ad, campaign anchor</td>
+        </tr>
+        <tr>
+          <td>Bundle reels</td>
+          <td>7 (one per bundle)</td>
+          <td>15–20 sec each</td>
+          <td><span class="tag video">Vertical 9:16</span></td>
+          <td class="reuse">Reels / Stories, one launch moment per bundle</td>
+        </tr>
+        <tr>
+          <td>Texture &amp; lifestyle b-roll</td>
+          <td>Captured during still setups</td>
+          <td>5–10 sec clips</td>
+          <td><span class="tag video">Vertical</span></td>
+          <td class="reuse">Stories, transitions, supporting ad creative</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="section-bar">
+    <span class="tag">Section 04</span>
+    <h2>Shoot Day Breakdown</h2>
+    <span></span>
+  </div>
+  <section class="content">
+    <p class="intro-note">A single full shoot day, assuming all packaging and product is on hand beforehand and one model is used throughout. Blocks 1–3 share lighting/staging setups and run back to back for efficiency.</p>
+
+    <div class="timeline">
+      <div class="tl-row">
+        <div class="tl-time">Pre-shoot</div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <h4>Prep &amp; check-in</h4>
+          <p>Product and packaging prep, prop and set build, shot list checked against physical inventory — all 7 bundle boxes and 15 unique products confirmed on hand.</p>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">Morning<br>~2 hrs</div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <h4>Block 1 — Packaging hero + contents</h4>
+          <p>All 7 bundles. Fastest and most repeatable setup — front-loaded while light and energy are freshest.</p>
+          <div class="tl-tags"><span class="tag still">Stills</span></div>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">Mid-morning<br>~1.5 hrs</div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <h4>Block 2 — Grouped unboxed shots</h4>
+          <p>All 7 bundles, styled on brand staging. Reuses the same pedestal/backdrop setup as Block 1.</p>
+          <div class="tl-tags"><span class="tag still">Stills</span></div>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">Late morning–midday<br>~2–2.5 hrs</div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <h4>Block 3 — Product / sequence shots</h4>
+          <p>15 unique products, shot once each for reuse across bundle routine sequences. Same lighting rig as Blocks 1–2.</p>
+          <div class="tl-tags"><span class="tag still">Stills</span></div>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">Lunch / reset</div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <h4>Model call time &amp; set change</h4>
+          <p>Macro lens swap, lighting change for texture work, model arrival and prep for the afternoon's lifestyle block.</p>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">Early afternoon<br>~1 hr</div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <h4>Block 4 — Texture / macro detail</h4>
+          <p>4 setups covering the range's hero actives — droplet and petri dish styling, macro lens required.</p>
+          <div class="tl-tags"><span class="tag still">Stills</span><span class="tag video">B-roll</span></div>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">Afternoon<br>~2–2.5 hrs</div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <h4>Block 5 — Lifestyle / on-skin + reels</h4>
+          <p>4 lifestyle setups plus the 7 bundle reels and hero video capture. Model-dependent — typically the slowest block, with touch-ups between setups.</p>
+          <div class="tl-tags"><span class="tag still">Stills</span><span class="tag video">Reels &amp; hero video</span></div>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">Late afternoon</div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <h4>Wrap</h4>
+          <p>On-site review, confirm nothing needs a reshoot, back up all files before wrap.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-bar">
+    <span class="tag">Section 05</span>
+    <h2>Notes for Quoting</h2>
+    <span></span>
+  </div>
+  <section class="content">
+    <ul class="notes-list">
+      <li><span class="marker">01</span><span>Packaging is planned as dedicated bundle boxes/cases for all 7 bundles. We're confirming whether physical prototypes will be ready in time, or whether some are 3D renders handled as a separate, parallel workstream — flag if this changes your pricing either way.</span></li>
+      <li><span class="marker">02</span><span>The Complete Renewal Ritual's final contents (and whether the Overnight Mask is included) are still being confirmed — its routine-sequence shot count may shift slightly, though all products involved are already covered elsewhere in Section 02.</span></li>
+      <li><span class="marker">03</span><span>Models: please include a cost line for sourcing a model, alongside a note on how pricing would change if the Gève team supplies their own model instead.</span></li>
+      <li><span class="marker">04</span><span>We may prioritise a smaller "wave 1" launch (2–3 bundles) before the rest — happy to have this quoted as the full 7-bundle scope, but a note on how the day/price scales down for a smaller batch would help keep our options open.</span></li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>Gève Skincare — Bundle Launch Production Brief</span>
+    <span>Prepared for Richard, Photography &amp; Video</span>
+  </footer>
+
+</body>
+</html>
